@@ -25,11 +25,13 @@ This is the **"Hello World"** of autonomous AI loops. It demonstrates the core c
 
 ## Why "Ralph Wiggum"?
 
-Named after the Simpsons character known for oblivious but relentless persistence. The philosophy:
+Named after the Simpsons character known for oblivious but relentless persistence. The methodology was popularized by Geoffrey Huntley for autonomous AI coding workflows. The philosophy:
 
 > **Don't aim for perfection on the first shot. Loop persistently until the job is done.**
 
 AI models are stochastic—they might not nail it the first time. Instead of fighting this, embrace it: **iterate, verify, repeat**.
+
+*For the AI nerds:* This simple loop-until-done pattern was the common approach before all the bells and whistles—before sophisticated gating mechanisms, multi-agent orchestration frameworks, and the explosion of agentic tooling we see today. Sometimes the old ways persist because they work.
 
 ## Quick Start
 

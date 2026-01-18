@@ -4,7 +4,7 @@
 
 ## Current Focus
 
-**Phase 1** - Full MVP Script (with verification and retry logic)
+**Tier 4** - Orchestrator Client (Optional) / **Tier 5** - Documentation
 
 ---
 
@@ -16,34 +16,35 @@
 - [x] Test with simple task (haiku, recursion, fun fact)
 - [x] Write beginner-friendly README for this tier
 
-### Phase 1 - Full MVP Script
-- [ ] Implement proper task file management (tasks.json)
-- [ ] Add Claude API integration with tool calling
-- [ ] Implement verification mechanism
-- [ ] Add circuit breaker logic
-- [ ] Create example task files
+### Tier 1 - Full MVP Script ✅
+- [x] Implement proper task file management (tasks.json)
+- [x] Add Claude API integration with tool calling
+- [x] Implement verification mechanism
+- [x] Add circuit breaker logic
+- [x] Create example task files
 
-### Phase 2 - MCP Server
-- [ ] Implement FastMCP server (`mcp-server-ralph-workflow`)
-- [ ] Define `task://queue` resource
-- [ ] Define `task://current` resource
-- [ ] Implement `add_task()` tool
-- [ ] Implement `complete_task()` tool
-- [ ] Implement `fail_task()` tool
-- [ ] Write integration tests
+### Tier 2 - Claude Code Skill ✅
+- [x] Research skill format and structure
+- [x] Create SKILL.md with loop instructions
+- [x] Create references/ralph-methodology.md
+- [x] Write README with installation instructions
 
-### Phase 3 - Orchestrator Client
+### Tier 3 - MCP Server ✅
+- [x] Implement FastMCP server (`mcp-server-ralph-workflow`)
+- [x] Define `task://queue` resource
+- [x] Define `task://current` resource
+- [x] Implement `add_task()` tool
+- [x] Implement `complete_task()` tool
+- [x] Implement `fail_task()` tool
+- [x] Write integration tests
+
+### Tier 4 - Orchestrator Client (Optional)
 - [ ] Create async Python orchestrator
 - [ ] Implement MCP client connection
 - [ ] Build the main loop logic
 - [ ] Add iteration limits and circuit breakers
 
-### Phase 4 - Anthropic Skill
-- [ ] Package as Claude Code skill
-- [ ] Test integration with Claude Code
-- [ ] Document skill installation
-
-### Phase 5 - Documentation & GitHub Pages
+### Tier 5 - Documentation & GitHub Pages
 - [ ] Set up GitHub Pages structure
 - [ ] Write beginner tutorials
 - [ ] Create architecture diagrams
@@ -72,6 +73,81 @@ _Nothing blocked_
 ---
 
 ## Session Notes
+
+### 2026-01-19 - Tier 3 MCP Server Complete
+**Agent:** Claude Code (Opus 4.5)
+
+**Actions:**
+- Created `src/tier3-mcp-server/` as standalone MCP server package
+- Implemented FastMCP server with resources and tools
+- Resources: `task://queue`, `task://current`, `task://stats`
+- Tools: `add_task`, `start_task`, `complete_task`, `fail_task`, `reset_task`, `get_next_task`, `clear_completed`
+- Created pyproject.toml for pip installation
+- Unit tests for TaskStore
+
+**SPINE Classification:** Tier 1 (Single-directory, focused deliverable)
+
+**Files Created:**
+- `src/tier3-mcp-server/server.py`
+- `src/tier3-mcp-server/__init__.py`
+- `src/tier3-mcp-server/__main__.py`
+- `src/tier3-mcp-server/pyproject.toml`
+- `src/tier3-mcp-server/README.md`
+- `src/tier3-mcp-server/tests/test_task_store.py`
+
+**Next:** Tier 4 (Orchestrator) or Tier 5 (Documentation)
+
+---
+
+### 2026-01-19 - Tier 2 Skill Complete
+**Agent:** Claude Code (Opus 4.5)
+
+**Actions:**
+- Created `src/tier2-ralph-skill/` as standalone Claude Code skill
+- Implemented SKILL.md with loop methodology instructions
+- Created references/ralph-methodology.md background doc
+- Sample config and comprehensive README
+
+**SPINE Classification:** Tier 1 (Single-directory, focused deliverable)
+
+**Files Created:**
+- `src/tier2-ralph-skill/SKILL.md`
+- `src/tier2-ralph-skill/README.md`
+- `src/tier2-ralph-skill/sample.ralph-config`
+- `src/tier2-ralph-skill/references/ralph-methodology.md`
+
+**Next:** Tier 3 - MCP Server
+
+---
+
+### 2026-01-19 - MVP 1 Complete
+**Agent:** Claude Code (Opus 4.5)
+
+**Actions:**
+- Created `src/tier1-ralph-loop/` as standalone MVP (separate from Tier 0)
+- Implemented `task_manager.py` - JSON-based task state management
+- Implemented `claude_tools.py` - Tool calling integration with verification
+- Implemented `circuit_breaker.py` - Safety mechanisms (iteration limits, error detection)
+- Implemented `ralph_loop.py` - Main orchestrator with CLI
+- Created `example_tasks.json` and comprehensive `README.md`
+- Set up venv with anthropic via `uv pip`
+- Tested successfully: 3 tasks completed at 95% confidence
+
+**SPINE Classification:** Tier 1 (Single-directory, focused deliverable)
+
+**Files Created:**
+- `src/tier1-ralph-loop/task_manager.py`
+- `src/tier1-ralph-loop/claude_tools.py`
+- `src/tier1-ralph-loop/circuit_breaker.py`
+- `src/tier1-ralph-loop/ralph_loop.py`
+- `src/tier1-ralph-loop/__init__.py`
+- `src/tier1-ralph-loop/README.md`
+- `src/tier1-ralph-loop/example_tasks.json`
+- `src/tier1-ralph-loop/requirements.txt`
+
+**Next:** Phase 2 - MCP Server
+
+---
 
 ### 2026-01-18 - MVP 0 Complete
 **Agent:** Claude Code (Opus 4.5)

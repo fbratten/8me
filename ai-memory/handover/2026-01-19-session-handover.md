@@ -10,23 +10,17 @@
 
 8me is a **multi-tiered "Ralph Wiggum" autonomous loop toolkit** with MCP integration. It teaches the core concept: *loop persistently until the job is done*.
 
+*For the AI nerds:* This simple loop-until-done pattern was the common approach before sophisticated gating mechanisms, multi-agent orchestration frameworks, and the explosion of agentic tooling. Sometimes the old ways persist because they work.
+
 **Repositories:**
 - Private (dev): https://github.com/fbratten/8me
 - Public (showcase): https://github.com/fbratten/8me-showcase (not yet populated)
 
 ---
 
-## What Was Accomplished This Session
+## Completed Tiers
 
-### 1. Project Initialization (Complete)
-- Full SPINE-managed project structure created
-- Git initialized, remote connected, pushed to GitHub
-- Control Tower entry added: `PROJ-AFNPB-GNCIW`
-- Minna Memory configured at `.spine/minna.db`
-- CLAUDE.md with SPINE integration
-- Comprehensive ai-memory structure
-
-### 2. MVP 0 - Ralph Hello World (Complete)
+### Tier 0 - Ralph Hello World ✅
 **Location:** `src/tier0-hello-world/`
 
 | File | Purpose |
@@ -35,12 +29,51 @@
 | `tasks.txt` | Sample tasks for demo |
 | `README.md` | Educational documentation |
 
-**Tested:** 3 tasks completed successfully in one run.
+### Tier 1 - Ralph Loop Script ✅
+**Location:** `src/tier1-ralph-loop/`
 
-### 3. Documentation
-- `ai-memory/shared/showcase-strategy.md` - Dual-repo architecture
-- `ai-memory/shared/decisions.md` - ADRs 001-004
-- Backlog updated with all tiers
+| File | Purpose |
+|------|---------|
+| `task_manager.py` | JSON-based task state management |
+| `claude_tools.py` | Tool calling with confidence verification |
+| `circuit_breaker.py` | Safety mechanisms |
+| `ralph_loop.py` | Main orchestrator with CLI |
+
+**Features:** JSON tasks, tool calling, confidence verification, circuit breaker, CLI
+
+### Tier 2 - Ralph Skill ✅
+**Location:** `src/tier2-ralph-skill/`
+
+| File | Purpose |
+|------|---------|
+| `SKILL.md` | Main skill instructions |
+| `references/ralph-methodology.md` | Background on approach |
+| `sample.ralph-config` | Example configuration |
+
+**Commands:** `/ralph`, `/ralph add`, `/ralph status`, `/ralph list`, `/ralph reset`
+
+### Tier 3 - MCP Server ✅
+**Location:** `src/tier3-mcp-server/`
+
+| File | Purpose |
+|------|---------|
+| `server.py` | FastMCP server implementation |
+| `pyproject.toml` | Package configuration |
+| `tests/test_task_store.py` | Unit tests |
+
+**Resources:**
+- `task://queue` - All tasks with status
+- `task://current` - Currently executing task
+- `task://stats` - Task statistics
+
+**Tools:**
+- `add_task()` - Add new task
+- `start_task()` - Begin working on task
+- `complete_task()` - Mark task completed
+- `fail_task()` - Mark task failed
+- `reset_task()` - Reset failed task
+- `get_next_task()` - Get next pending
+- `clear_completed()` - Remove completed tasks
 
 ---
 
@@ -49,36 +82,31 @@
 ```
 8me-mcp/
 ├── src/
-│   └── tier0-hello-world/     ← MVP 0 COMPLETE
-│       ├── ralph_hello_world.py
-│       ├── tasks.txt
-│       └── README.md
-├── ai-memory/                  ← Context files populated
-├── KB/references/              ← Ralph methodology docs
-├── CLAUDE.md                   ← SPINE integration added
-├── NEXT.md                     ← Task tracking current
-└── .spine/config.json          ← Minna Memory ready
+│   ├── tier0-hello-world/     ← ✅ COMPLETE
+│   ├── tier1-ralph-loop/      ← ✅ COMPLETE
+│   ├── tier2-ralph-skill/     ← ✅ COMPLETE
+│   └── tier3-mcp-server/      ← ✅ COMPLETE
+├── .venv/                      ← Virtual environment
+├── ai-memory/                  ← Context files
+├── KB/references/              ← Methodology docs
+├── CLAUDE.md                   ← SPINE integration
+├── README.md                   ← Updated
+├── NEXT.md                     ← Task tracking
+└── .spine/minna.db             ← Minna Memory
 ```
-
-**Git:** 3 commits on main, pushed to origin.
 
 ---
 
-## What's Next (Priority Order)
+## What's Next
 
-### Phase 1 - Full MVP Script
-From `NEXT.md` backlog:
-- [ ] Implement proper task file management (tasks.json)
-- [ ] Add Claude API integration with tool calling
-- [ ] Implement verification mechanism
-- [ ] Add circuit breaker logic
-- [ ] Create example task files
+### Tier 4 - Orchestrator Client (Optional)
+- Async Python client that connects to MCP server
+- Implements the main loop logic client-side
 
-### Later Phases
-- Phase 2: MCP Server (`mcp-server-ralph-workflow`)
-- Phase 3: Orchestrator Client
-- Phase 4: Anthropic Skill
-- Phase 5: Documentation & GitHub Pages (8me-showcase)
+### Tier 5 - Documentation & GitHub Pages
+- Set up 8me-showcase repository
+- GitHub Pages educational site
+- Beginner tutorials
 
 ---
 
@@ -88,63 +116,49 @@ From `NEXT.md` backlog:
 |----------|------|-----|
 | 1 | `CLAUDE.md` | SPINE protocol, capabilities |
 | 2 | `NEXT.md` | Current tasks, backlog |
-| 3 | `ai-memory/shared/project-context.md` | What this project is |
+| 3 | `README.md` | Project overview with tier status |
 | 4 | `ai-memory/shared/showcase-strategy.md` | Dual-repo architecture |
-| 5 | `src/tier0-hello-world/README.md` | MVP 0 design |
 
 ---
 
 ## Important Context
 
-### Personality Skill Active
-Loaded from `D:\temp\myprojects\experiment-character-for-ai\claude-personality-skill/`
-- **Humor level:** medium
-- **Style:** dry-wit
-- **Commits:** Include personality footer
-- **Task quips:** Enabled
+### All Core Tiers Complete
+- Tier 0: `ralph-hello-world` ✅
+- Tier 1: `ralph-loop-script` ✅
+- Tier 2: `ralph-skill` ✅
+- Tier 3: `ralph-mcp-server` ✅
 
-### Showcase Architecture
-Each MVP is a **standalone product** for the public showcase:
-- Tier 0: `ralph-hello-world` (single file)
-- Tier 1: `ralph-loop-script` (pip installable)
-- Tier 2: `ralph-skill` (Claude Code skill)
-- Tier 3: `ralph-mcp-server` (MCP server)
-
-**Reference projects for showcase procedures:**
-- `D:\temp\myprojects\showcasing-projects`
-- `D:\temp\myprojects\pipeline-build-for-publishing`
-
-### SPINE Protocol
-- **Tier 1:** Single-file, direct implementation OK
-- **Tier 2:** Multi-file, SHOULD use subagents
-- **Tier 3:** Architecture/research, MUST use subagents + MCP
-- **SPINE is READ-ONLY** at `/mnt/d/temp/myprojects/spine/`
+### Minna Memory
+Project context stored - use `memory_recall` with entity "8me":
+- purpose, tier0_status, tier1_status, tier2_status, tier3_status, architecture
 
 ---
 
 ## Commands Reference
 
 ```bash
-# Run MVP 0
-cd /mnt/d/temp/myprojects/8me-mcp/src/tier0-hello-world
-python ralph_hello_world.py
+# Run Tier 0
+cd src/tier0-hello-world && python3 ralph_hello_world.py
 
-# Git status
-cd /mnt/d/temp/myprojects/8me-mcp && git log --oneline -5
+# Run Tier 1
+cd src/tier1-ralph-loop && source ../../.venv/bin/activate && python3 ralph_loop.py
 
-# Test Minna Memory (after Claude Code restart)
-# Use: mcp__minna-memory__memory_stats
+# Run Tier 3 MCP Server
+cd src/tier3-mcp-server && pip install -e . && ralph-mcp
 ```
 
 ---
 
 ## Session Stats
 
-- **Commits:** 3
-- **Files created:** ~35
-- **MVP 0:** Complete and tested
-- **GitHub:** Pushed to origin/main
+- **Tier 0:** ✅ Complete
+- **Tier 1:** ✅ Complete
+- **Tier 2:** ✅ Complete
+- **Tier 3:** ✅ Complete
+- **Minna Memory:** 6 memories stored
+- **Core deliverables:** DONE
 
 ---
 
-*"The codebase is in your hands now. Godspeed."*
+*"All four tiers complete. The loop persists."*

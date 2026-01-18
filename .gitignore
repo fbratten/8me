@@ -37,3 +37,5 @@ build/
 
 # Don't ignore
 !archived/
+.spine/minna.db
+.venv/

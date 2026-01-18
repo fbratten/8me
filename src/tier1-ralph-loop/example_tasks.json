@@ -1,0 +1,41 @@
+{
+  "tasks": [
+    {
+      "id": "1",
+      "description": "Write a haiku about programming loops",
+      "status": "pending",
+      "attempts": 0,
+      "max_attempts": 3,
+      "result": null,
+      "error": null,
+      "created_at": "2026-01-19T00:00:00",
+      "completed_at": null
+    },
+    {
+      "id": "2",
+      "description": "Explain what 'recursion' means in exactly one sentence",
+      "status": "pending",
+      "attempts": 0,
+      "max_attempts": 3,
+      "result": null,
+      "error": null,
+      "created_at": "2026-01-19T00:00:00",
+      "completed_at": null
+    },
+    {
+      "id": "3",
+      "description": "Give me a fun fact about the number 42 that relates to computing",
+      "status": "pending",
+      "attempts": 0,
+      "max_attempts": 3,
+      "result": null,
+      "error": null,
+      "created_at": "2026-01-19T00:00:00",
+      "completed_at": null
+    }
+  ],
+  "metadata": {
+    "created": "2026-01-19T00:00:00",
+    "last_updated": "2026-01-19T00:00:00"
+  }
+}
