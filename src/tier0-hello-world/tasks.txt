@@ -1,0 +1,8 @@
+# Sample Tasks for Ralph Hello World
+# Lines starting with # are comments
+# Lines starting with [DONE] are completed
+# Everything else is a task to do
+
+Write a haiku about programming
+Explain what "recursion" means in one sentence
+Give me a fun fact about the number 42
