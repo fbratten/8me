@@ -1,0 +1,9 @@
+# Ralph Loop Configuration
+# Copy to your project root as .ralph-config
+# All fields are optional - defaults shown
+
+max_iterations: 50      # Total loop limit before stopping
+max_task_attempts: 3    # Max retries per individual task
+task_file: ralph-tasks.json  # Where to store task state
+auto_verify: true       # Attempt automatic verification
+verbose: true           # Show detailed progress output

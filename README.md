@@ -1,10 +1,12 @@
 # 8me - Autonomous Loop Toolkit
 
-> **[PROJ-AFNPB-GNCIW]** Multi-leveled "Ralph Wiggum" autonomous loop solution with MCP integration
+> **[PROJ-AFNPB-GNCIW]** Multi-tiered "Ralph Wiggum" autonomous loop solution with MCP integration
 
 ## Overview
 
-8me provides tools for implementing autonomous software engineering through persistent, recursive execution loops. Based on the "Ralph Wiggum" methodology, it embraces iterative success over one-shot perfection.
+8me provides tools for implementing autonomous software engineering through persistent, recursive execution loops. Based on the "Ralph Wiggum" methodology (popularized by Geoffrey Huntley), it embraces iterative success over one-shot perfection.
+
+*For the AI nerds:* This simple loop-until-done pattern was the common approach before sophisticated gating mechanisms, multi-agent orchestration frameworks, and the explosion of agentic tooling. Sometimes the old ways persist because they work.
 
 ## Core Concept
 
@@ -26,53 +28,88 @@
 │                     └─────────┘                └─────────┘  │
 │                                                               │
 └──────────────────────────────────────────────────────────────┘
+
+Success = Imperfect AI × Persistent Loop × External Verification
 ```
 
 ## Deliverables
 
-| Tier | Component | Description |
-|------|-----------|-------------|
-| 1 | Python Script | Standalone autonomous loop implementation |
-| 2 | Anthropic Skill | Integrated Claude Code skill |
-| 3 | MCP Server | Modular `mcp-server-ralph-workflow` |
-| 4 | Documentation | Educational GitHub Pages for AI newcomers |
+Each tier is a **standalone product** that works independently:
+
+| Tier | Component | Status | Description |
+|------|-----------|--------|-------------|
+| 0 | `ralph-hello-world` | ✅ Complete | Single-file educational demo (~90 lines) |
+| 1 | `ralph-loop-script` | ✅ Complete | Full Python CLI with verification & retry |
+| 2 | `ralph-skill` | ✅ Complete | Claude Code skill integration |
+| 3 | `ralph-mcp-server` | ✅ Complete | MCP Server with typed tools |
 
 ## Quick Start
 
+### Tier 0 - Hello World (Simplest)
 ```bash
-# Clone the repository
-git clone https://github.com/fbratten/8me.git
-cd 8me
+cd src/tier0-hello-world
+pip install anthropic
+export ANTHROPIC_API_KEY="sk-ant-..."
+python ralph_hello_world.py
+```
 
-# Set up Python environment
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
+### Tier 1 - Full Loop (Production-ready)
+```bash
+cd src/tier1-ralph-loop
+source ../../.venv/bin/activate
+python ralph_loop.py --add "Write a haiku about loops"
+python ralph_loop.py
+```
 
-# Install dependencies
-pip install -r requirements.txt
+### Tier 2 - Claude Code Skill
+```bash
+# Copy to Claude Code skills directory
+cp -r src/tier2-ralph-skill ~/.claude/skills/ralph-loop
+
+# Then in Claude Code:
+/ralph add Write unit tests for auth module
+/ralph
 ```
 
 ## Project Structure
 
 ```
 8me/
-├── src/                    # Source code
-│   ├── script/            # Tier 1: Simple script
-│   ├── skill/             # Tier 2: Anthropic Skill
-│   └── mcp_server/        # Tier 3: MCP Server
-├── docs/                   # Documentation
-├── tests/                  # Test suite
-├── KB/                     # Knowledge base
-└── ai-memory/             # AI context persistence
+├── src/
+│   ├── tier0-hello-world/     # ✅ Simplest loop (~90 lines)
+│   │   ├── ralph_hello_world.py
+│   │   ├── tasks.txt
+│   │   └── README.md
+│   ├── tier1-ralph-loop/      # ✅ Full loop with verification
+│   │   ├── ralph_loop.py
+│   │   ├── task_manager.py
+│   │   ├── claude_tools.py
+│   │   ├── circuit_breaker.py
+│   │   └── README.md
+│   ├── tier2-ralph-skill/     # ✅ Claude Code skill
+│   │   ├── SKILL.md
+│   │   ├── references/
+│   │   └── README.md
+│   └── tier3-mcp-server/      # ✅ MCP Server
+│       ├── server.py
+│       ├── pyproject.toml
+│       ├── tests/
+│       └── README.md
+├── ai-memory/                  # AI context persistence
+├── KB/                         # Knowledge base
+├── CLAUDE.md                   # SPINE integration
+└── NEXT.md                     # Task tracking
 ```
 
 ## Documentation
 
-See the [docs](./docs/) folder or visit our [GitHub Pages](https://fbratten.github.io/8me-showcase) (coming soon).
+- Each tier has its own README with full documentation
+- See [ai-memory/shared/](./ai-memory/shared/) for project context
+- Showcase coming soon at [8me-showcase](https://github.com/fbratten/8me-showcase)
 
 ## References
 
-- [Ralph Wiggum Methodology](https://github.com/anthropics/claude-code/blob/main/plugins/ralph-wiggum/README.md)
+- [Ralph Wiggum Methodology](./KB/references/) - Background docs
 - [Model Context Protocol](https://modelcontextprotocol.io/)
 - [FastMCP](https://gofastmcp.com/)
 

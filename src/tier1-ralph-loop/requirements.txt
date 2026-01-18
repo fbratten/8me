@@ -1,0 +1,2 @@
+# Ralph Loop MVP 1 - Dependencies
+anthropic>=0.39.0
