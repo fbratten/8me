@@ -38,12 +38,27 @@
 - [ ] Claude Code integration
 - [ ] Testing in real environment
 
-## Priority 5 - Documentation
+## Priority 5 - Documentation & Showcase
 
-- [ ] GitHub Pages setup
+- [ ] GitHub Pages setup (8me-showcase)
 - [ ] Beginner tutorials
 - [ ] Architecture diagrams
 - [ ] Video walkthroughs (future)
+
+### Per-MVP Standalone Packaging
+- [ ] **Tier 0**: Package `ralph-hello-world` as standalone product
+- [ ] **Tier 1**: Package `ralph-loop-script` as pip-installable
+- [ ] **Tier 2**: Package `ralph-skill` for Claude Code
+- [ ] **Tier 3**: Package `ralph-mcp-server` as MCP server
+
+### Showcase Repository (8me-mcp-showcase)
+- [ ] Initialize showcase repo structure
+- [ ] Create landing page for GitHub Pages
+- [ ] Add demo/lab sections
+- [ ] Link to downloadable MVP products
+- [ ] Reference showcase procedures from:
+  - `D:\temp\myprojects\showcasing-projects`
+  - `D:\temp\myprojects\pipeline-build-for-publishing`
 
 ## Future Ideas
 

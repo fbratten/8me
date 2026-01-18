@@ -40,7 +40,33 @@ This "Stateful World, Stateless Agent" pattern externalizes state to the filesys
 - **Anthropic SDK** - Claude API integration
 - **MCP Protocol** - Universal tool interface
 
-## Repository
+## Repository Architecture
 
-- GitHub: https://github.com/fbratten/8me (private)
-- Future public showcase: 8me-showcase
+| Repository | Location | Purpose |
+|------------|----------|---------|
+| **8me** (private) | `D:\temp\myprojects\8me-mcp` | Main development, all MVPs |
+| **8me-showcase** (public) | `D:\temp\myprojects\8me-mcp-showcase` | Educational demos, labs, GitHub Pages |
+
+- GitHub (private): https://github.com/fbratten/8me
+- GitHub (public): https://github.com/fbratten/8me-showcase
+
+## Showcase Strategy
+
+Each MVP is designed as a **standalone product** that visitors can download and use independently:
+
+| MVP | Product Name | Description |
+|-----|--------------|-------------|
+| Tier 0 | `ralph-hello-world` | Single-file, ultra-clear "Hello World" |
+| Tier 1 | `ralph-loop-script` | Full Python script with task management |
+| Tier 2 | `ralph-skill` | Anthropic Skill for Claude Code |
+| Tier 3 | `ralph-mcp-server` | Full MCP server implementation |
+
+The showcase repository hosts:
+- Interactive demos and labs
+- Beginner-friendly tutorials
+- GitHub Pages educational site
+- Links to download standalone MVP products
+
+**Showcase Procedures Reference:**
+- `D:\temp\myprojects\showcasing-projects` - Showcase patterns and templates
+- `D:\temp\myprojects\pipeline-build-for-publishing` - Publishing automation

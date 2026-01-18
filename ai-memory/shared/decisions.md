@@ -67,3 +67,31 @@
 - More code to maintain
 - Documentation must cover all levels
 - Testing across all tiers
+
+---
+
+## ADR-004: Dual-Repository Showcase Architecture
+
+**Date**: 2026-01-18
+**Status**: Accepted
+
+**Context**: Need to balance private development with public educational content for newcomers.
+
+**Decision**: Use a dual-repository architecture:
+- `8me` (private) - Main development, all MVPs, SPINE integration
+- `8me-showcase` (public) - Educational demos, labs, GitHub Pages
+
+**Rationale**:
+- Keeps development private while providing public learning resources
+- Each MVP becomes a standalone downloadable product
+- Showcase can evolve independently (more beginner-friendly)
+- GitHub Pages provides accessible educational platform
+
+**Consequences**:
+- Requires maintaining two repositories
+- Need publishing workflow to sync content
+- Each MVP must be packaged as standalone product
+
+**Reference Projects**:
+- `D:\temp\myprojects\showcasing-projects` - Showcase patterns
+- `D:\temp\myprojects\pipeline-build-for-publishing` - Publishing automation
