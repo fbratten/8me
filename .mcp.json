@@ -1,0 +1,97 @@
+{
+  "mcpServers": {
+    "paaf": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "cd /mnt/d/temp/myprojects/paaf/paaf-mcp-server && /mnt/d/temp/myprojects/paaf/paaf-mcp-server/.venv/bin/python paaf_mcp.py"
+      ],
+      "env": {
+        "PAAF_PORTFOLIO_PATH": "/mnt/d/temp/myprojects/paaf"
+      }
+    },
+    "research-agent-mcp": {
+      "command": "node",
+      "args": ["/mnt/d/temp/myprojects/research-agent-mcps/mcp/research-agent-mcp-server/dist/index.js"],
+      "env": {
+        "RESEARCH_STORAGE_PATH": "/mnt/d/temp/myprojects/research-agent-mcps/data",
+        "RESEARCH_CACHE_PATH": "/mnt/d/temp/myprojects/research-agent-mcps/cache",
+        "RESEARCH_LOG_PATH": "/mnt/d/temp/myprojects/research-agent-mcps/logs",
+        "USE_REAL_APIS": "true"
+      }
+    },
+    "research-notes-mcp": {
+      "command": "node",
+      "args": ["/mnt/d/temp/myprojects/research-agent-mcps/mcp/research-notes-mcp-server/dist/index.js"],
+      "env": {
+        "RESEARCH_STORAGE_PATH": "/mnt/d/temp/myprojects/research-agent-mcps/data",
+        "RESEARCH_CACHE_PATH": "/mnt/d/temp/myprojects/research-agent-mcps/cache",
+        "RESEARCH_LOG_PATH": "/mnt/d/temp/myprojects/research-agent-mcps/logs"
+      }
+    },
+    "research-log-mcp": {
+      "command": "node",
+      "args": ["/mnt/d/temp/myprojects/research-agent-mcps/mcp/research-log-mcp-server/dist/index.js"],
+      "env": {
+        "RESEARCH_STORAGE_PATH": "/mnt/d/temp/myprojects/research-agent-mcps/data",
+        "RESEARCH_CACHE_PATH": "/mnt/d/temp/myprojects/research-agent-mcps/cache",
+        "RESEARCH_LOG_PATH": "/mnt/d/temp/myprojects/research-agent-mcps/logs"
+      }
+    },
+    "evaluation-mcp": {
+      "command": "node",
+      "args": ["/mnt/d/temp/myprojects/research-agent-mcps/mcp/evaluation-mcp-server/dist/index.js"],
+      "env": {
+        "RESEARCH_STORAGE_PATH": "/mnt/d/temp/myprojects/research-agent-mcps/data"
+      }
+    },
+    "smart-inventory": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "cd /mnt/d/mcp-servers/smart-project-inventory-system && /mnt/d/mcp-servers/smart-project-inventory-system/venv/bin/python -m smart_inventory.main"
+      ]
+    },
+    "next-conductor": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "cd /mnt/d/mcp-servers/next-conductor && /mnt/d/mcp-servers/next-conductor/venv/bin/python -m next_conductor.main"
+      ]
+    },
+    "browser-mcp": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "cd /mnt/d/temp/myprojects/job-matcher-application/multi-ai-workspace/mcp-servers/browser-mcp && venv/bin/python server.py"
+      ],
+      "env": {
+        "BROWSER_MODE": "cdp",
+        "BROWSER_TYPE": "chrome",
+        "BROWSER_CDP_URL": "http://localhost:9222"
+      }
+    },
+    "content-extractor-mcp": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "cd /mnt/d/temp/myprojects/content-extractor-mcp && .venv/bin/python -m src.content_extractor_mcp.server"
+      ],
+      "env": {
+        "TESSERACT_CMD": "tesseract",
+        "OCR_LANG": "eng",
+        "MAX_REGIONS": "12"
+      }
+    },
+    "minna-memory": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "cd /mnt/d/temp/myprojects/mem-system-lite-mcp && .venv/bin/python -m mem_system_lite.server"
+      ],
+      "env": {
+        "MINNA_DB_PATH": "/mnt/d/temp/myprojects/8me-mcp/.spine/minna.db"
+      }
+    }
+  }
+}
