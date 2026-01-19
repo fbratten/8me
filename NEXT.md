@@ -76,6 +76,13 @@
 - [ ] Advanced Labs (08-12): Orchestration, multi-agent, gating, memory
 - [ ] Integration Labs (13-15): MCP deployment, skill dev, E2E workflow
 
+### Backlog - SPINE Song Showcase
+- [ ] Create clickable GIF preview (~9 sec) for "Coding Flow State - SPINE"
+- [ ] Upload full song to YouTube (unlisted)
+- [ ] Add to 8me-showcase GitHub Pages with YouTube link
+- [ ] Song genre: jazz, r&b, drops, dubstep ("coding flow" theme)
+- [ ] Lyrics reference: TraceScope, Context Stack, RootId, SpanId, ParentId, SPINE reactor
+
 ### Backlog - Hosting Strategy
 - [ ] Evaluate hosting MCP Server (Tier 3) publicly
 - [ ] Interactive demo playground options
