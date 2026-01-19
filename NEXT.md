@@ -49,8 +49,14 @@
 - [x] SPINE promotion section (atomic, DIALECTIC, Adaptive MCP)
 - [x] Minna Memory showcase (portability, edge cases)
 
+### Tier 3 - MCP Server (TypeScript Variant)
+- [ ] Create TypeScript version of ralph-mcp-server
+- [ ] Match Python variant functionality (resources + tools)
+- [ ] Add to package.json for npm installation
+- [ ] Test with Claude Desktop
+
 ### Tier 4 - Orchestrator Client (Optional)
-- [ ] Create async Python orchestrator
+- [ ] Create simplified "mundane" orchestrator (basic loop client)
 - [ ] Implement MCP client connection
 - [ ] Build the main loop logic
 - [ ] Add iteration limits and circuit breakers
