@@ -118,7 +118,7 @@ _Nothing blocked_
   - `04-spine-integration.md` - SPINE concepts (context stacks, DIALECTIC, multi-provider)
   - `05-minna-memory.md` - Cross-session persistence showcase
 - Created `src/tier5.5-labs-curriculum/README.md` - 15-lab curriculum outline
-- Created `8me-showcase/` local structure (separate repo at /mnt/d/temp/myprojects/8me-showcase/)
+- Created `8me-mcp-showcase/` local structure (separate repo at /mnt/d/temp/myprojects/8me-mcp-showcase/)
   - Jekyll config, index, README
   - Labs index and Lab 01 sample
   - Tutorials and concepts index pages
