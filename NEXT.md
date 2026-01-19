@@ -38,17 +38,50 @@
 - [x] Implement `fail_task()` tool
 - [x] Write integration tests
 
+### Tier 3.5 - Orchestration (Conceptual) ✅
+- [x] Document different orchestration approaches
+- [x] List major providers (LangChain, CrewAI, AutoGen, etc.)
+- [x] Create pseudo-code for orchestration patterns:
+  - [x] Self-play orchestration
+  - [x] Oscillation patterns
+  - [x] Gating mechanisms
+  - [x] Drift prevention
+- [x] SPINE promotion section (atomic, DIALECTIC, Adaptive MCP)
+- [x] Minna Memory showcase (portability, edge cases)
+
 ### Tier 4 - Orchestrator Client (Optional)
 - [ ] Create async Python orchestrator
 - [ ] Implement MCP client connection
 - [ ] Build the main loop logic
 - [ ] Add iteration limits and circuit breakers
 
-### Tier 5 - Documentation & GitHub Pages
-- [ ] Set up GitHub Pages structure
-- [ ] Write beginner tutorials
+### Tier 5 - Documentation & GitHub Pages (In Progress)
+- [x] Set up GitHub Pages structure (8me-showcase)
+- [x] Bidirectional linking (showcase ↔ dev repo)
+- [x] Write beginner tutorials (Lab 01 sample)
 - [ ] Create architecture diagrams
 - [ ] Add code walkthrough videos (future)
+
+### Tier 5.5 - Exhaustive Labs Curriculum (In Progress)
+- [x] Labs curriculum structure defined (15 labs)
+- [x] Lab 01 sample created
+- [ ] Beginner Labs (01-03): First loop, external state, verification
+- [ ] Intermediate Labs (04-07): JSON tasks, tool calling, circuit breakers
+- [ ] Advanced Labs (08-12): Orchestration, multi-agent, gating, memory
+- [ ] Integration Labs (13-15): MCP deployment, skill dev, E2E workflow
+
+### Backlog - Hosting Strategy
+- [ ] Evaluate hosting MCP Server (Tier 3) publicly
+- [ ] Interactive demo playground options
+- [ ] Cloud deployment patterns (fly.io, Railway, etc.)
+- [ ] Hosted skill installation experience
+
+### Backlog - GitHub Public Release
+- [x] Create CONTRIBUTING.md (state "not accepting contributions")
+- [ ] Disable Issues, Projects, Wiki in repo settings
+- [ ] Set up branch protection (require CODEOWNER approval)
+- [ ] Coordinate public release: 8me + 8me-showcase together
+- [ ] Verify all cross-repo links work after public
 
 ---
 
@@ -73,6 +106,35 @@ _Nothing blocked_
 ---
 
 ## Session Notes
+
+### 2026-01-19 - Tier 3.5 & 5 Documentation Complete
+**Agent:** Claude Code (Opus 4.5)
+
+**Actions:**
+- Created `src/tier3.5-orchestration-concepts/` with 5 conceptual documents
+  - `01-fundamentals.md` - Core loop patterns with pseudo-code
+  - `02-patterns.md` - Advanced patterns (self-play, oscillation, gating, drift)
+  - `03-providers.md` - Provider comparison (LangChain, CrewAI, AutoGen, etc.)
+  - `04-spine-integration.md` - SPINE concepts (context stacks, DIALECTIC, multi-provider)
+  - `05-minna-memory.md` - Cross-session persistence showcase
+- Created `src/tier5.5-labs-curriculum/README.md` - 15-lab curriculum outline
+- Created `8me-showcase/` local structure (separate repo at /mnt/d/temp/myprojects/8me-showcase/)
+  - Jekyll config, index, README
+  - Labs index and Lab 01 sample
+  - Tutorials and concepts index pages
+- Enhanced SPINE coverage with multi-provider routing, conflict resolution, atomic instrumentation
+
+**SPINE Classification:** Tier 1 (Documentation creation)
+
+**Files Created:**
+- `src/tier3.5-orchestration-concepts/` (6 files)
+- `src/tier5.5-labs-curriculum/README.md`
+- `/mnt/d/temp/myprojects/8me-showcase/` (8 files)
+- Updated `ai-memory/shared/showcase-requirements.md`
+
+**Next:** Tier 4 (Orchestrator Client) or hosting strategy backlog
+
+---
 
 ### 2026-01-19 - Tier 3 MCP Server Complete
 **Agent:** Claude Code (Opus 4.5)
