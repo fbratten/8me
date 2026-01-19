@@ -4,7 +4,7 @@
 
 ## Current Focus
 
-**Tier 5.5** - Labs Curriculum ✅ COMPLETE / **Backlog** - TS MCP, SPINE Song, Public Release
+**All Tiers Complete** / **Backlog** - Claude Desktop testing, SPINE Song, Public Release
 
 ---
 
@@ -49,17 +49,17 @@
 - [x] SPINE promotion section (atomic, DIALECTIC, Adaptive MCP)
 - [x] Minna Memory showcase (portability, edge cases)
 
-### Tier 3 - MCP Server (TypeScript Variant)
-- [ ] Create TypeScript version of ralph-mcp-server
-- [ ] Match Python variant functionality (resources + tools)
-- [ ] Add to package.json for npm installation
+### Tier 3 - MCP Server (TypeScript Variant) ✅
+- [x] Create TypeScript version of ralph-mcp-server
+- [x] Match Python variant functionality (resources + tools)
+- [x] Add to package.json for npm installation
 - [ ] Test with Claude Desktop
 
-### Tier 4 - Orchestrator Client (Optional)
-- [ ] Create simplified "mundane" orchestrator (basic loop client)
-- [ ] Implement MCP client connection
-- [ ] Build the main loop logic
-- [ ] Add iteration limits and circuit breakers
+### Tier 4 - Orchestrator Client ✅
+- [x] Create simplified "mundane" orchestrator (basic loop client)
+- [x] Pluggable TaskSource interface (JSON file, extensible to MCP)
+- [x] Build the main loop logic
+- [x] Add iteration limits and circuit breakers
 
 ### Tier 5 - Documentation & GitHub Pages (In Progress)
 - [x] Set up GitHub Pages structure (8me-showcase)
