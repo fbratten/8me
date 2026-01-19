@@ -37,5 +37,10 @@ build/
 
 # Don't ignore
 !archived/
-.spine/minna.db
-.venv/
+
+# Local/sensitive files
+.spine/
+ai-memory/handover/
+ai-memory/shared/
+*.local.md
+CLAUDE.md
