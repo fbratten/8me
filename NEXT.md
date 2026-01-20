@@ -65,7 +65,7 @@
 - [x] Set up GitHub Pages structure (8me-showcase)
 - [x] Bidirectional linking (showcase ↔ dev repo)
 - [x] Write beginner tutorials (Lab 01 sample)
-- [ ] Create architecture diagrams
+- [x] Create architecture diagrams (docs/architecture-diagrams.md)
 - [ ] Add code walkthrough videos (future)
 
 ### Tier 5.5 - Exhaustive Labs Curriculum ✅
@@ -97,7 +97,8 @@
 
 ### Backlog - GitHub Public Release
 - [x] Create CONTRIBUTING.md (state "not accepting contributions")
-- [ ] Disable Issues, Projects, Wiki in repo settings
+- [x] Create release checklist (docs/github-public-release-checklist.md)
+- [ ] Disable Issues, Projects, Wiki in repo settings (manual in GitHub UI)
 - [ ] Set up branch protection (require CODEOWNER approval)
 - [ ] Coordinate public release: 8me + 8me-showcase together
 - [ ] Verify all cross-repo links work after public
