@@ -99,7 +99,6 @@
 - [x] Create CONTRIBUTING.md (state "not accepting contributions")
 - [x] Create release checklist (docs/github-public-release-checklist.md)
 - [ ] Disable Issues, Projects, Wiki in repo settings (manual in GitHub UI)
-- [ ] Set up branch protection (require CODEOWNER approval)
 - [ ] Coordinate public release: 8me + 8me-showcase together
 - [ ] Verify all cross-repo links work after public
 
