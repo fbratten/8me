@@ -16,11 +16,9 @@ Go to: **Settings** → **General** → **Features**
 
 - [ ] **Change repository visibility** - Change to "Public" (do last, after 8me-showcase)
 
-### Branch Protection (Settings → Branches)
+### Branch Protection (Optional - Skip for Solo Projects)
 
-- [ ] Add rule for `main` branch:
-  - Require pull request reviews before merging
-  - Require CODEOWNER approval (if using CODEOWNERS file)
+N/A - Solo project, no collaborators expected.
 
 ---
 
