@@ -103,6 +103,10 @@ class RalphLoop:
             # Get next task
             task = self.task_manager.get_next_pending()
             if task is None:
+                stats = self.task_manager.get_stats()
+                if stats["failed"] > 0 or stats["in_progress"] > 0:
+                    self._log(f"\n⚠️  NO PENDING TASKS - {stats['failed']} failed, {stats['in_progress']} in progress")
+                    return False
                 self._log("\n✅ ALL TASKS COMPLETE!")
                 return True
 
