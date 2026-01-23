@@ -43,6 +43,7 @@ ai-memory/
 KB/
 .spine/
 *.local.md
+docs/github-public-release-checklist.md
 
 # MCP server data files
 ralph-tasks.json
