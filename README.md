@@ -114,6 +114,8 @@ cp -r src/tier2-ralph-skill ~/.claude/skills/ralph-loop
 - **Learning resources:** [8me Showcase](https://fbratten.github.io/8me-showcase/) - Tutorials, concepts, and 15 hands-on labs
 - **Architecture diagrams:** [docs/architecture-diagrams.md](./docs/architecture-diagrams.md)
 
+> **Note:** The showcase labs contain *pedagogical variations* of the code here. Lab examples may use richer abstractions (interfaces, hooks, builders) optimized for teaching concepts layer-by-layer, while this repo contains the "mundane" working implementations optimized for actual use.
+
 ## References
 
 - [Model Context Protocol](https://modelcontextprotocol.io/)
