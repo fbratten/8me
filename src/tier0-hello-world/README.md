@@ -33,6 +33,11 @@ AI models are stochastic—they might not nail it the first time. Instead of fig
 
 *For the AI nerds:* This simple loop-until-done pattern was the common approach before all the bells and whistles—before sophisticated gating mechanisms, multi-agent orchestration frameworks, and the explosion of agentic tooling we see today. Sometimes the old ways persist because they work.
 
+## Requirements
+
+- **Python 3.8+**
+- **Anthropic API key**
+
 ## Quick Start
 
 ```bash
@@ -104,7 +109,8 @@ Once you understand this, explore:
 |------|------|--------------|
 | 1 | `ralph-loop-script` | Task verification, retry logic, JSON state |
 | 2 | `ralph-skill` | Claude Code skill integration |
-| 3 | `ralph-mcp-server` | Full MCP server with typed tools |
+| 3 | `ralph-mcp-server` | MCP server (Python + TypeScript) |
+| 4 | `ralph-orchestrator` | Pluggable orchestrator client |
 
 ## The Core Insight
 
@@ -117,3 +123,5 @@ Success = Imperfect AI × Persistent Loop × External Verification
 ---
 
 *Part of the [8me](https://github.com/fbratten/8me) autonomous loop toolkit.*
+
+*Part of the [Adaptivearts.ai™](https://adaptivearts.ai) research initiative*
