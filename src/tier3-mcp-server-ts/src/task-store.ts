@@ -49,6 +49,13 @@ export class TaskStore {
   }
 
   private save(data: TaskData): void {
+    // Ensure metadata exists (handles malformed JSON files)
+    if (!data.metadata) {
+      data.metadata = {
+        created: new Date().toISOString(),
+        lastUpdated: new Date().toISOString(),
+      };
+    }
     data.metadata.lastUpdated = new Date().toISOString();
     fs.writeFileSync(this.filepath, JSON.stringify(data, null, 2));
   }

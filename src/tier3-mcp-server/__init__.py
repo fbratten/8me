@@ -25,7 +25,11 @@ Tools:
     clear_completed  - Remove completed tasks
 """
 
-from .server import mcp, get_store, Task, TaskStatus, TaskStore
+try:
+    from .server import mcp, get_store, Task, TaskStatus, TaskStore
+except ImportError:
+    # Handle case when running tests directly (not as installed package)
+    from server import mcp, get_store, Task, TaskStatus, TaskStore
 
 __version__ = "1.0.0"
 __all__ = ["mcp", "get_store", "Task", "TaskStatus", "TaskStore", "main"]
