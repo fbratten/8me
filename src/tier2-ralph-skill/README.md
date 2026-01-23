@@ -192,4 +192,4 @@ For production reliability, consider Tier 3 (MCP Server) or Tier 4 (Orchestrator
 
 ---
 
-*Part of the [8me](https://github.com/fbratten/8me) autonomous loop toolkit.*
+*Part of the [8me](https://github.com/fbratten/8me) autonomous loop toolkit & Adaptivearts.ai™ initiative*

@@ -122,6 +122,4 @@ Success = Imperfect AI × Persistent Loop × External Verification
 
 ---
 
-*Part of the [8me](https://github.com/fbratten/8me) autonomous loop toolkit.*
-
-*Part of the [Adaptivearts.ai™](https://adaptivearts.ai) research initiative*
+*Part of the [8me](https://github.com/fbratten/8me) autonomous loop toolkit & Adaptivearts.ai™ initiative*
