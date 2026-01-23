@@ -76,18 +76,15 @@
 - [x] Advanced Labs (08-12): Orchestration, multi-agent, gating, memory
 - [x] Integration Labs (13-15): MCP deployment, skill dev, E2E workflow
 
-### Backlog - SPINE Song Showcase
-- [ ] Create clickable GIF preview (~9 sec) for "Coding Flow State - SPINE"
-- [ ] Upload full song to YouTube (unlisted)
-- [ ] Add to 8me-showcase GitHub Pages with YouTube link
-- [ ] Song genre: jazz, r&b, drops, dubstep ("coding flow" theme)
-- [ ] Lyrics reference: TraceScope, Context Stack, RootId, SpanId, ParentId, SPINE reactor
-- [ ] Use Music-Video-Creator project for reactive visuals
-  - Location: D:\temp\myprojects\Music-Video-Creator
-  - Tech: Python, STFT audio analysis, beat detection, 13 visual styles
-  - Recommended: `reactive_disk_gpu` or `beat_pulse` style
-  - Output: MP4 → extract GIF for preview, full video to YouTube
-  - CLI: `python main.py input.wav --style reactive_disk_gpu --youtube`
+### Backlog - SPINE Song Showcase ✅
+- [x] Create clickable GIF preview (~9 sec) for "Coding Flow State - SPINE"
+- [x] Upload full song to YouTube (unlisted): https://youtu.be/k7Gz_yz9Qe4
+- [x] Add to 8me-showcase GitHub Pages with YouTube link
+- [x] Song genre: jazz, r&b, drops, dubstep ("coding flow" theme)
+- [x] Lyrics reference: TraceScope, Context Stack, RootId, SpanId, ParentId, SPINE reactor
+- [x] Use Music-Video-Creator project for reactive visuals
+- [x] GIF preview: https://fbratten.github.io/music-video-creator-showcase/screenshots/showcase_sphere_lyrics.gif
+- [x] Attribution: Remix of "Flow State" by Will Eason
 
 ### Backlog - Hosting Strategy
 - [ ] Evaluate hosting MCP Server (Tier 3) publicly
