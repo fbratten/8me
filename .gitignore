@@ -62,3 +62,6 @@ outputs/
 # MCP server data files
 ralph-tasks.json
 *-tasks.json
+
+# MCP configuration (user-specific)
+.mcp.json
