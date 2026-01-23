@@ -54,6 +54,11 @@ KB/
 *.local.md
 docs/github-public-release-checklist.md
 
+# SPINE integration folders
+screenshots/
+scenarios/
+outputs/
+
 # MCP server data files
 ralph-tasks.json
 *-tasks.json
