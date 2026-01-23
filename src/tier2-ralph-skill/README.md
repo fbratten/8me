@@ -162,6 +162,20 @@ tier2-ralph-skill/
     └── ralph-methodology.md  # Background on the approach
 ```
 
+## Known Limitations
+
+This skill is **instructional documentation** that Claude follows, not executable code:
+
+1. **Commands are interpreted, not wired** - `/ralph`, `/ralph add`, etc. are patterns Claude recognizes and acts on. There's no automatic command handler. Claude reads SKILL.md and follows its instructions using standard tools (file editing, bash, etc.).
+
+2. **"Project root" is context-dependent** - The task file location (`ralph-tasks.json`) depends on Claude's current working directory. In WSL vs Windows vs different repo structures, "root" may differ.
+
+3. **"Same error 3 times" isn't tracked** - The circuit breaker rule mentions stopping on repeated errors, but the JSON schema doesn't include error history. This relies on Claude's judgment during the session.
+
+4. **Verification is Claude's judgment** - Unlike Tier 3/4 which have programmatic confidence scores, Tier 2 relies on Claude assessing whether a task succeeded.
+
+For production reliability, consider Tier 3 (MCP Server) or Tier 4 (Orchestrator) which have explicit schemas and programmatic verification.
+
 ## Troubleshooting
 
 **Skill not found?**

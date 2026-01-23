@@ -20,7 +20,7 @@ Don't aim for perfection on the first shot. Iterate, verify, repeat.
 | `/ralph` | Start the loop (process all pending tasks) |
 | `/ralph add <task>` | Add a task to the queue |
 | `/ralph status` | Show task statistics |
-| `/ralph reset` | Reset a failed task to pending |
+| `/ralph reset <id>` | Reset a failed task to pending |
 | `/ralph list` | List all tasks with status |
 
 ## Task File Format
@@ -118,7 +118,7 @@ Stop the loop immediately if:
         │  completed   │       │  failed   │
         └──────────────┘       └─────┬─────┘
                                      │
-                                     │ /ralph reset
+                                     │ /ralph reset <id>
                                      ▼
                               back to pending
 ```
