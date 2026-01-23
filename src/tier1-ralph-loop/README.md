@@ -4,7 +4,7 @@
 
 ## What's Different From Tier 0?
 
-Tier 0 was the "Hello World" - minimal and educational. **Tier 1 is production-ready**:
+Tier 0 was the "Hello World" - minimal and educational. **Tier 1 adds real functionality**:
 
 | Feature | Tier 0 | Tier 1 |
 |---------|--------|--------|
@@ -16,7 +16,7 @@ Tier 0 was the "Hello World" - minimal and educational. **Tier 1 is production-r
 
 ## Requirements
 
-- **Python 3.8+** (tested on 3.8, 3.9, 3.10, 3.11, 3.12)
+- **Python 3.8+**
 - **Anthropic API key** (set as `ANTHROPIC_API_KEY` environment variable)
 
 ## Quick Start
@@ -253,8 +253,11 @@ Once you understand Tier 1, explore:
 | Tier | Name | What It Adds |
 |------|------|--------------|
 | 2 | `ralph-skill` | Claude Code skill integration |
-| 3 | `ralph-mcp-server` | Full MCP server with typed tools |
+| 3 | `ralph-mcp-server` | MCP server (Python + TypeScript) |
+| 4 | `ralph-orchestrator` | Pluggable orchestrator client |
 
 ---
 
 *Part of the [8me](https://github.com/fbratten/8me) autonomous loop toolkit.*
+
+*Part of the [Adaptivearts.ai™](https://adaptivearts.ai) research initiative*
