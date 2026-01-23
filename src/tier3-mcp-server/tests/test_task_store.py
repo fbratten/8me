@@ -2,17 +2,22 @@
 Tests for the Ralph Workflow task store.
 """
 
+import json
 import os
 import tempfile
 import pytest
-from ..server import TaskStore, Task, TaskStatus
+from server import TaskStore, Task, TaskStatus
 
 
 @pytest.fixture
 def temp_store():
     """Create a temporary task store for testing."""
-    # Create a unique temp file path (don't create the file yet)
-    filepath = tempfile.mktemp(suffix='.json')
+    # Use NamedTemporaryFile to avoid race conditions
+    # delete=False so we control cleanup, suffix for clarity
+    with tempfile.NamedTemporaryFile(mode='w', suffix='.json', delete=False) as f:
+        filepath = f.name
+        # Write empty content - TaskStore._ensure_file() will initialize it
+        f.write('')
 
     store = TaskStore(filepath)
     yield store
@@ -181,3 +186,90 @@ class TestTaskStatusTransitions:
         updated = temp_store.get_task("1")
         assert updated.status == TaskStatus.PENDING
         assert updated.error is None
+
+
+class TestEdgeCases:
+    """Tests for edge cases and malformed data handling."""
+
+    def test_empty_file_initialization(self):
+        """Test that empty file is properly initialized."""
+        with tempfile.NamedTemporaryFile(mode='w', suffix='.json', delete=False) as f:
+            filepath = f.name
+            f.write('')  # Empty file
+
+        try:
+            store = TaskStore(filepath)
+            # Should initialize with empty tasks and metadata
+            tasks = store.get_all_tasks()
+            assert tasks == []
+            stats = store.get_stats()
+            assert stats["total"] == 0
+        finally:
+            os.remove(filepath)
+
+    def test_missing_metadata_in_file(self):
+        """Test handling of JSON file missing metadata section."""
+        with tempfile.NamedTemporaryFile(mode='w', suffix='.json', delete=False) as f:
+            filepath = f.name
+            # Write JSON with tasks but no metadata
+            json.dump({"tasks": []}, f)
+
+        try:
+            store = TaskStore(filepath)
+            # Adding a task should work (save() adds metadata via setdefault)
+            task = store.add_task("Test task")
+            assert task.id == "1"
+
+            # File should now have metadata
+            with open(filepath) as f:
+                data = json.load(f)
+            assert "metadata" in data
+            assert "last_updated" in data["metadata"]
+        finally:
+            os.remove(filepath)
+
+    def test_get_stats_includes_unknown(self):
+        """Test that get_stats() includes unknown counter."""
+        with tempfile.NamedTemporaryFile(mode='w', suffix='.json', delete=False) as f:
+            filepath = f.name
+            f.write('')
+
+        try:
+            store = TaskStore(filepath)
+            stats = store.get_stats()
+            # Should have unknown counter even when empty
+            assert "unknown" in stats
+            assert stats["unknown"] == 0
+        finally:
+            os.remove(filepath)
+
+    def test_get_stats_with_valid_statuses(self):
+        """Test get_stats counts all valid status types correctly."""
+        with tempfile.NamedTemporaryFile(mode='w', suffix='.json', delete=False) as f:
+            filepath = f.name
+            f.write('')
+
+        try:
+            store = TaskStore(filepath)
+            # Add tasks with each status
+            t1 = store.add_task("Pending")
+            t2 = store.add_task("In Progress")
+            t3 = store.add_task("Completed")
+            t4 = store.add_task("Failed")
+
+            t2.status = TaskStatus.IN_PROGRESS
+            t3.status = TaskStatus.COMPLETED
+            t4.status = TaskStatus.FAILED
+            store.update_task(t2)
+            store.update_task(t3)
+            store.update_task(t4)
+
+            stats = store.get_stats()
+            assert stats["total"] == 4
+            assert stats["pending"] == 1
+            assert stats["in_progress"] == 1
+            assert stats["completed"] == 1
+            assert stats["failed"] == 1
+            assert stats["unknown"] == 0
+        finally:
+            os.remove(filepath)

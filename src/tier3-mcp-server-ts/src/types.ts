@@ -26,7 +26,7 @@ export interface Task {
 
 export interface TaskData {
   tasks: Task[];
-  metadata: {
+  metadata?: {
     created: string;
     lastUpdated: string;
   };
