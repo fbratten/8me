@@ -1,6 +1,6 @@
 # 8me - Autonomous Loop Toolkit
 
-> **[PROJ-AFNPB-GNCIW]** Multi-tiered "Ralph Wiggum" autonomous loop solution with MCP integration
+> Multi-tiered "Ralph Wiggum" autonomous loop solution with MCP integration
 
 ## Overview
 
@@ -38,10 +38,11 @@ Each tier is a **standalone product** that works independently:
 
 | Tier | Component | Status | Description |
 |------|-----------|--------|-------------|
-| 0 | `ralph-hello-world` | ✅ Complete | Single-file educational demo (~90 lines) |
-| 1 | `ralph-loop-script` | ✅ Complete | Full Python CLI with verification & retry |
-| 2 | `ralph-skill` | ✅ Complete | Claude Code skill integration |
-| 3 | `ralph-mcp-server` | ✅ Complete | MCP Server with typed tools |
+| 0 | `tier0-hello-world` | ✅ Complete | Single-file educational demo (~90 lines) |
+| 1 | `tier1-ralph-loop` | ✅ Complete | Full Python CLI with verification & retry |
+| 2 | `tier2-ralph-skill` | ✅ Complete | Claude Code skill integration |
+| 3 | `tier3-mcp-server` | ✅ Complete | MCP Server (Python + TypeScript) |
+| 4 | `tier4-orchestrator-client` | ✅ Complete | Pluggable orchestrator with circuit breaker |
 
 ## Quick Start
 
@@ -90,33 +91,39 @@ cp -r src/tier2-ralph-skill ~/.claude/skills/ralph-loop
 │   │   ├── SKILL.md
 │   │   ├── references/
 │   │   └── README.md
-│   └── tier3-mcp-server/      # ✅ MCP Server
-│       ├── server.py
-│       ├── pyproject.toml
-│       ├── tests/
+│   ├── tier3-mcp-server/      # ✅ MCP Server (Python)
+│   │   ├── server.py
+│   │   ├── pyproject.toml
+│   │   └── README.md
+│   ├── tier3-mcp-server-ts/   # ✅ MCP Server (TypeScript)
+│   │   ├── src/
+│   │   ├── package.json
+│   │   └── README.md
+│   └── tier4-orchestrator-client/  # ✅ Orchestrator
+│       ├── orchestrator.py
 │       └── README.md
-├── ai-memory/                  # AI context persistence
-├── KB/                         # Knowledge base
-├── CLAUDE.md                   # SPINE integration
-└── NEXT.md                     # Task tracking
+├── docs/                       # Architecture documentation
+├── LICENSE
+├── CONTRIBUTING.md
+└── README.md
 ```
 
 ## Documentation
 
 - Each tier has its own README with full documentation
-- See [ai-memory/shared/](./ai-memory/shared/) for project context
-- Showcase coming soon at [8me-showcase](https://github.com/fbratten/8me-showcase)
+- **Learning resources:** [8me Showcase](https://fbratten.github.io/8me-showcase/) - Tutorials, concepts, and 15 hands-on labs
+- **Architecture diagrams:** [docs/architecture-diagrams.md](./docs/architecture-diagrams.md)
 
 ## References
 
-- [Ralph Wiggum Methodology](./KB/references/) - Background docs
 - [Model Context Protocol](https://modelcontextprotocol.io/)
 - [FastMCP](https://gofastmcp.com/)
+- [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
 
 ## License
 
-MIT License - See LICENSE file for details.
+MIT License - See [LICENSE](./LICENSE) file for details.
 
 ---
 
-*Built with SPINE orchestration framework*
+*Part of the [Adaptivearts.ai™](https://adaptivearts.ai) research initiative*
