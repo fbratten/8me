@@ -214,3 +214,7 @@ Tier 4 combines the execution logic of Tier 1 with a pluggable task source that 
 ## License
 
 MIT
+
+---
+
+*Part of the [8me](https://github.com/fbratten/8me) autonomous loop toolkit & Adaptivearts.ai™ initiative*

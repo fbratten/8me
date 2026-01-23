@@ -169,3 +169,7 @@ Claude: [Uses complete_task tool]
 ## License
 
 MIT
+
+---
+
+*Part of the [8me](https://github.com/fbratten/8me) autonomous loop toolkit & Adaptivearts.ai™ initiative*

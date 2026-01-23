@@ -254,4 +254,4 @@ tier3-mcp-server/
 
 ---
 
-*Part of the [8me](https://github.com/fbratten/8me) autonomous loop toolkit.*
+*Part of the [8me](https://github.com/fbratten/8me) autonomous loop toolkit & Adaptivearts.ai™ initiative*
