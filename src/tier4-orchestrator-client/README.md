@@ -107,6 +107,27 @@ Added task 1: Explain recursion in one sentence
 }
 ```
 
+### Required Task Fields
+
+Each task **must** have these fields:
+- `id` - Unique identifier (string)
+- `description` - What to do (string)
+- `status` - One of: `pending`, `in_progress`, `completed`, `failed`
+
+Optional fields (have defaults):
+- `attempts` - Current attempt count (default: 0)
+- `max_attempts` - Retry limit (default: 3)
+- `result`, `error` - Set by orchestrator
+
+### Known Limitations
+
+This is an educational "mundane" orchestrator - intentionally simple, not bulletproof:
+
+- **Malformed JSON**: Hand-editing `tasks.json` with missing required fields (`id`, `status`, `description`) will cause runtime errors. The orchestrator trusts its input format.
+- **Unknown statuses**: Tasks with unexpected status values are counted as "unknown" in stats but may cause the orchestrator to report "ALL COMPLETE" if no valid pending/failed/in_progress tasks exist.
+
+For production use, add input validation or use the MCP server (Tier 3) which enforces the schema.
+
 ## Extending
 
 ### Custom Task Source
