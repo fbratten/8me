@@ -13,7 +13,6 @@ This is intentionally simple - no fancy frameworks, just the core loop.
 
 Usage:
     python orchestrator.py                       # Use default tasks.json
-    python orchestrator.py --mcp                 # Connect to MCP server
     python orchestrator.py --tasks my-tasks.json # Use custom file
     python orchestrator.py --add "Write a poem"  # Add and run
 """
@@ -137,6 +136,7 @@ class JsonTaskSource(TaskSource):
             return json.load(f)
 
     def _save(self, data: dict) -> None:
+        data.setdefault("metadata", {})
         data["metadata"]["last_updated"] = datetime.now().isoformat()
         with open(self.filepath, "w") as f:
             json.dump(data, f, indent=2)
@@ -198,10 +198,14 @@ class JsonTaskSource(TaskSource):
 
     def get_stats(self) -> dict:
         data = self._load()
-        stats = {"total": 0, "pending": 0, "in_progress": 0, "completed": 0, "failed": 0}
+        stats = {"total": 0, "pending": 0, "in_progress": 0, "completed": 0, "failed": 0, "unknown": 0}
         for t in data["tasks"]:
             stats["total"] += 1
-            stats[t["status"]] += 1
+            status = t.get("status", "unknown")
+            if status in stats:
+                stats[status] += 1
+            else:
+                stats["unknown"] += 1
         return stats
 
     def add(self, description: str) -> Task:
@@ -456,6 +460,10 @@ class Orchestrator:
             # Get next task
             task = self.source.get_next()
             if task is None:
+                stats = self.source.get_stats()
+                if stats["failed"] > 0 or stats["in_progress"] > 0:
+                    self._log(f"\n⚠️  NO PENDING TASKS - {stats['failed']} failed, {stats['in_progress']} in progress")
+                    return False
                 self._log("\n✅ ALL TASKS COMPLETE!")
                 return True
 
