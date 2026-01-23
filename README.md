@@ -54,7 +54,7 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 python ralph_hello_world.py
 ```
 
-### Tier 1 - Full Loop (Production-ready)
+### Tier 1 - Full Loop 
 ```bash
 cd src/tier1-ralph-loop
 source ../../.venv/bin/activate
