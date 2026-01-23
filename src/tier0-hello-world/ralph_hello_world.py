@@ -31,6 +31,7 @@ WHY "RALPH WIGGUM"?
 """
 
 import os
+from typing import List, Tuple, Optional
 from anthropic import Anthropic
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -45,7 +46,7 @@ MAX_LOOPS = 10                      # Safety limit: don't loop forever
 # THE CORE FUNCTIONS - Each does ONE thing
 # ═══════════════════════════════════════════════════════════════════════════════
 
-def read_tasks() -> list[str]:
+def read_tasks() -> List[str]:
     """Read all lines from the tasks file."""
     if not os.path.exists(TASKS_FILE):
         print(f"❌ No {TASKS_FILE} found. Create one with tasks to do!")
@@ -54,7 +55,7 @@ def read_tasks() -> list[str]:
         return f.readlines()
 
 
-def find_next_task(lines: list[str]) -> tuple[int, str] | None:
+def find_next_task(lines: List[str]) -> Optional[Tuple[int, str]]:
     """Find the first task that isn't marked [DONE]. Returns (index, task)."""
     for i, line in enumerate(lines):
         line = line.strip()
@@ -78,7 +79,7 @@ def ask_claude(task: str) -> str:
     return message.content[0].text
 
 
-def mark_task_done(lines: list[str], index: int) -> None:
+def mark_task_done(lines: List[str], index: int) -> None:
     """Mark a task as [DONE] and save the file."""
     original = lines[index].strip()
     lines[index] = f"[DONE] {original}\n"
