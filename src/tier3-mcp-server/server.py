@@ -24,7 +24,7 @@ sophisticated orchestration frameworks. Sometimes the old ways persist because t
 import json
 import os
 from datetime import datetime
-from typing import Optional
+from typing import Optional, List
 from dataclasses import dataclass, asdict, field
 from enum import Enum
 
@@ -125,11 +125,12 @@ class TaskStore:
 
     def _save(self, data: dict) -> None:
         """Save task data to file."""
+        data.setdefault("metadata", {})
         data["metadata"]["last_updated"] = datetime.now().isoformat()
         with open(self.filepath, "w") as f:
             json.dump(data, f, indent=2)
 
-    def get_all_tasks(self) -> list[Task]:
+    def get_all_tasks(self) -> List[Task]:
         """Get all tasks."""
         data = self._load()
         return [Task.from_dict(t) for t in data["tasks"]]
@@ -187,10 +188,15 @@ class TaskStore:
             "pending": 0,
             "in_progress": 0,
             "completed": 0,
-            "failed": 0
+            "failed": 0,
+            "unknown": 0
         }
         for task in tasks:
-            stats[task.status.value] += 1
+            status = task.status.value if task.status else "unknown"
+            if status in stats:
+                stats[status] += 1
+            else:
+                stats["unknown"] += 1
         return stats
 
 
@@ -442,8 +448,10 @@ def get_next_task() -> str:
         stats = store.get_stats()
         if stats["total"] == 0:
             return "📭 No tasks in queue. Use add_task to add some!"
+        elif stats["in_progress"] > 0 or stats["failed"] > 0:
+            return f"⚠️ No pending tasks. ({stats['in_progress']} in progress, {stats['failed']} failed, {stats['completed']} completed)"
         else:
-            return f"✅ All tasks complete! ({stats['completed']}/{stats['total']} done, {stats['failed']} failed)"
+            return f"✅ All tasks complete! ({stats['completed']}/{stats['total']} done)"
 
     return f"""📋 Next task:
 
