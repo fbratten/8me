@@ -14,6 +14,11 @@ Tier 0 was the "Hello World" - minimal and educational. **Tier 1 is production-r
 | Retry Logic | None | Attempt tracking |
 | Safety | MAX_LOOPS only | Full circuit breaker |
 
+## Requirements
+
+- **Python 3.8+** (tested on 3.8, 3.9, 3.10, 3.11, 3.12)
+- **Anthropic API key** (set as `ANTHROPIC_API_KEY` environment variable)
+
 ## Quick Start
 
 ```bash
@@ -179,6 +184,12 @@ python ralph_loop.py --stats-only
   }
 }
 ```
+
+**Required fields per task:** `id`, `description`, `status`
+
+**Optional fields:** `attempts` (default: 0), `max_attempts` (default: 3), `result`, `error`, timestamps
+
+**Note:** The `metadata` section is auto-created if missing. Empty files are also handled gracefully.
 
 ## The Verification Loop
 

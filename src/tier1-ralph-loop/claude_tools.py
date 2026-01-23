@@ -14,7 +14,7 @@ Why tool calling?
 """
 
 from dataclasses import dataclass
-from typing import Optional, Literal
+from typing import Optional, Literal, List, Union
 import anthropic
 import json
 
@@ -118,11 +118,11 @@ class TaskFailure:
 class ClarificationRequest:
     """Result when Claude needs more information."""
     question: str
-    options: Optional[list[str]] = None
+    options: Optional[List[str]] = None
 
 
 # Union type for all possible outcomes
-TaskOutcome = TaskCompletion | TaskFailure | ClarificationRequest
+TaskOutcome = Union[TaskCompletion, TaskFailure, ClarificationRequest]
 
 
 # ============================================================================

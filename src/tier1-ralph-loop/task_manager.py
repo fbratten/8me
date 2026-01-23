@@ -68,8 +68,22 @@ class TaskManager:
         self._ensure_file_exists()
 
     def _ensure_file_exists(self) -> None:
-        """Create empty task file if it doesn't exist."""
+        """Create empty task file if it doesn't exist or is empty."""
+        needs_init = False
+
         if not os.path.exists(self.filepath):
+            needs_init = True
+        else:
+            # Check if file is empty or invalid
+            try:
+                with open(self.filepath, "r") as f:
+                    content = f.read().strip()
+                    if not content:
+                        needs_init = True
+            except Exception:
+                needs_init = True
+
+        if needs_init:
             self._save({
                 "tasks": [],
                 "metadata": {
@@ -85,6 +99,9 @@ class TaskManager:
 
     def _save(self, data: dict) -> None:
         """Save the task file."""
+        # Ensure metadata exists (handles malformed JSON files)
+        if "metadata" not in data:
+            data["metadata"] = {"created": datetime.now().isoformat()}
         data["metadata"]["last_updated"] = datetime.now().isoformat()
         with open(self.filepath, "w") as f:
             json.dump(data, f, indent=2)
@@ -172,9 +189,13 @@ class TaskManager:
     def get_stats(self) -> dict:
         """Get task statistics."""
         data = self._load()
-        stats = {"pending": 0, "in_progress": 0, "completed": 0, "failed": 0, "total": 0}
+        stats = {"pending": 0, "in_progress": 0, "completed": 0, "failed": 0, "unknown": 0, "total": 0}
         for task_data in data["tasks"]:
-            stats[task_data["status"]] = stats.get(task_data["status"], 0) + 1
+            status = task_data.get("status", "unknown")
+            if status in stats:
+                stats[status] += 1
+            else:
+                stats["unknown"] += 1
             stats["total"] += 1
         return stats
 
