@@ -26,7 +26,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from datetime import datetime
 from enum import Enum
-from typing import Optional, Protocol
+from typing import Optional
 
 try:
     import anthropic
@@ -36,14 +36,25 @@ except ImportError:
 
 
 # ============================================================================
+# CONSTANTS
+# ============================================================================
+
+DEFAULT_MAX_ATTEMPTS = 3  # Default retry limit for new tasks
+
+
+# ============================================================================
 # CONFIGURATION
 # ============================================================================
 
 @dataclass
 class OrchestratorConfig:
-    """Configuration for the orchestrator."""
+    """Configuration for the orchestrator.
+
+    Note: Per-task retry limits (max_attempts) are stored with each task
+    in the JSON file, not here. This allows different tasks to have
+    different retry budgets.
+    """
     max_iterations: int = 50
-    max_task_attempts: int = 3
     min_confidence: float = 0.7
     model: str = "claude-sonnet-4-20250514"
     verbose: bool = True
@@ -67,7 +78,7 @@ class Task:
     description: str
     status: TaskStatus = TaskStatus.PENDING
     attempts: int = 0
-    max_attempts: int = 3
+    max_attempts: int = DEFAULT_MAX_ATTEMPTS
     result: Optional[str] = None
     error: Optional[str] = None
 
@@ -146,7 +157,7 @@ class JsonTaskSource(TaskSource):
                     description=t["description"],
                     status=TaskStatus(t["status"]),
                     attempts=t.get("attempts", 0),
-                    max_attempts=t.get("max_attempts", 3),
+                    max_attempts=t.get("max_attempts", DEFAULT_MAX_ATTEMPTS),
                     result=t.get("result"),
                     error=t.get("error")
                 )
@@ -177,7 +188,7 @@ class JsonTaskSource(TaskSource):
         for t in data["tasks"]:
             if t["id"] == task_id:
                 t["error"] = error
-                if retryable and t.get("attempts", 0) < t.get("max_attempts", 3):
+                if retryable and t.get("attempts", 0) < t.get("max_attempts", DEFAULT_MAX_ATTEMPTS):
                     t["status"] = TaskStatus.PENDING.value
                 else:
                     t["status"] = TaskStatus.FAILED.value
@@ -203,7 +214,7 @@ class JsonTaskSource(TaskSource):
             "description": description,
             "status": TaskStatus.PENDING.value,
             "attempts": 0,
-            "max_attempts": 3,
+            "max_attempts": DEFAULT_MAX_ATTEMPTS,
             "created_at": now,
             "updated_at": now
         }
